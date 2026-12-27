@@ -1,0 +1,114 @@
+{
+  "pack": "Eight low poly creatures, free sample",
+  "version": "2.1",
+  "fps": 30,
+  "clips_per_creature": 6,
+  "clips_total": 6,
+  "how_to_read": {
+    "frames": "Frame 0 is the start of a clip, at 30 frames a second: seconds = frame / 30. A clip of 32 frames has 33 keys, 0 to 32.",
+    "space": "Metres. Y up, the creature stands on Y = 0 at the origin and faces +Z, as the files import into Godot and three.js. X grows toward its own left.",
+    "attack": "impact_frame: the strike is at full reach, start sound and damage here. active_frames: first and last frame in which the striking part is at least 70 percent of the way out, for a hitbox. strike_bones: the bones to hang a hitbox on, with their place on the impact frame. strike_point_m: the foremost point of the striking part on the impact frame.",
+    "hit": "Start the clip at the moment the blow lands. impact_frame is the first frame that moves, peak_recoil_frame the farthest point back.",
+    "death": "Plays once. Start it at the moment of the blow. floor_contact_frame: the body meets the floor (thud). settled_frame: nothing moves any more; hold the last frame, then remove or fade the body in the engine.",
+    "blending": "attack and hit begin and end on frame 0 of idle, death begins on it. When a clip starts from another moment of idle or move, blend over 0.08 to 0.12 seconds.",
+    "root_motion": "None. The root bone never moves; lunges and knock-backs are inside the clip."
+  },
+  "creatures": {
+    "mochi": {
+      "animal": "rabbit",
+      "glb": "mochi.glb",
+      "fbx": "fbx/mochi.fbx",
+      "clips": {
+        "idle": {
+          "frames": 108,
+          "seconds": 3.6,
+          "loop": true,
+          "note": "unchanged since version 2"
+        },
+        "move": {
+          "frames": 24,
+          "seconds": 0.8,
+          "loop": true,
+          "note": "unchanged since version 2"
+        },
+        "happy": {
+          "frames": 60,
+          "seconds": 2.0,
+          "loop": true,
+          "note": "unchanged since version 2"
+        },
+        "attack": {
+          "frames": 32,
+          "seconds": 1.067,
+          "loop": false,
+          "ends_on": "idle frame 0",
+          "description": "coils on the hind legs, leaps and claps both ears forward",
+          "wind_up_frame": 9,
+          "impact_frame": 14,
+          "impact_seconds": 0.467,
+          "active_frames": [
+            14,
+            17
+          ],
+          "strike_bones": {
+            "ear_L_3": [
+              1.325,
+              2.537,
+              2.554
+            ],
+            "ear_R_3": [
+              -0.944,
+              2.837,
+              2.915
+            ]
+          },
+          "strike_point_m": [
+            -1.223,
+            2.781,
+            3.722
+          ],
+          "reach_m": 3.722,
+          "reach_beyond_idle_m": 2.301
+        },
+        "hit": {
+          "frames": 20,
+          "seconds": 0.667,
+          "loop": false,
+          "ends_on": "idle frame 0",
+          "description": "startled hop back, ears thrown wide",
+          "impact_frame": 1,
+          "impact_seconds": 0.033,
+          "peak_recoil_frame": 5,
+          "peak_recoil_seconds": 0.167,
+          "knock_back_m": 0.52
+        },
+        "death": {
+          "frames": 62,
+          "seconds": 2.067,
+          "loop": false,
+          "ends_on": "lying still; hold the last frame",
+          "description": "sways dizzy, flops onto its side, paws up, one hind foot kicks",
+          "impact_frame": 1,
+          "impact_seconds": 0.033,
+          "floor_contact_frame": 38,
+          "floor_contact_seconds": 1.267,
+          "settled_frame": 54,
+          "settled_seconds": 1.8,
+          "lowest_point_last_frame_m": 0.0,
+          "body_box_last_frame_m": {
+            "min": [
+              -2.878,
+              0.0,
+              -1.634
+            ],
+            "max": [
+              1.071,
+              2.543,
+              2.535
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,44 +1,60 @@
-# Mochi: a free animated low-poly bunny for Godot 4
+# Mochi: a free animated low-poly enemy for Godot 4
 
-One rigged and textured bunny with three loops, and a small shader that recolours it by region.
+One rigged and textured bunny with six clips, four sounds of its own, and an enemy script that ties them together: a hitbox
+that is on only while the strike can land, health, a hit flash, sparks and a puff at the end.
 
-![Three Mochis in Godot](docs/mochi.png)
+![Mochi claps both ears on a second Mochi](docs/enemy.png)
 
-- 4,488 triangles, 24 bones, one mesh
-- Three loops at 30 frames a second: `idle`, `move` (hops on the spot) and `happy`
-- One 1024 texture set: albedo, normal, roughness and occlusion, all inside the GLB
-- A region mask (body, belly, accents, eyes, mouth) and a script that uses it
-- A `HeadTop` bone for hats
+- 4,488 triangles, 24 bones, one mesh, one 1024 texture set inside the GLB. An FBX with its textures lies beside it
+- Six clips at 30 frames a second: `idle`, `move`, `happy`, `attack`, `hit` and `death`
+- Six mono sounds as OGG and WAV, layered from real CC0 recordings
+- `COMBAT_MANIFEST.json`: impact frame, active frames, strike bones and floor contact, for any engine
+- A region mask (body, belly, accents, eyes, mouth) and a script that recolours one bunny at a time
 
 Tested on Godot 4.3, 4.7.2 and 4.8 (standard build, Windows).
 
 ## Try it
 
-Open `project.godot` and press F5. `1`, `2` and `3` change the loop, Space gives the bunnies new coats.
+Open `project.godot` and press F5. `1` to `6` play the clips, `C` changes the coat, `H` shows the hitbox, `S` is slow motion.
+Attack three times and the other bunny falls. `demo/demo.tscn` is the older scene with three bunnies and their coats.
 
 ## Add it to your game
 
-Copy `addons/kelvarion_creatures/` into your project and drag `mochi.glb` into a scene.
+Copy `addons/kelvarion_creatures/` into your project.
 
 ```gdscript
-@onready var player: AnimationPlayer = $Mochi/AnimationPlayer
+extends Node3D
+
+var foe: CreatureEnemy
 
 func _ready() -> void:
-	player.play("idle")
-	RegionRecolor.apply($Mochi, preload("res://addons/kelvarion_creatures/mochi_regions.png"),
-		{"body": Color("8a5a3c"), "accent": Color("c9483a")})
+	foe = preload("res://addons/kelvarion_creatures/enemy/creature_enemy.tscn").instantiate()
+	add_child(foe)
+
+func _on_player_in_reach() -> void:
+	foe.attack()
 ```
 
-The three animations already loop: the import settings beside the file say so. The recolour changes only that one bunny.
-Leave a region out and it keeps its paint. The face looks along +Z, so turn Mochi by 180 degrees inside a character node.
-The loops have no root motion: your code moves the bunny.
+To let Mochi hit your player, give the player an `Area3D` on collision layer 8 and put this method on the node above it:
+
+```gdscript
+func take_hit(damage: int, point: Vector3, heavy: bool) -> void:
+```
+
+The other way round, `foe.take_hit(1, point)` hurts Mochi. `foe.set_moving(true)` plays the hop and
+`foe.recolour({"body": Color("8a5a3c"), "accent": Color("c9483a")})` changes the coat. The clips have no root motion: your code
+moves the bunny. The face looks along +Z, so turn Mochi by 180 degrees inside a character node. The script does not look for
+the player or find a path.
+
+Only want the model? Drag `mochi.glb` into a scene and play a clip on its `AnimationPlayer`.
 
 ## License
 
-Mochi (`mochi.glb` and `mochi_regions.png`): [CC BY 4.0](LICENSE). Credit: "Mochi by Kelvarion, https://kelvarion.itch.io".
-The scripts, the shader and the demo: MIT, see the second part of [LICENSE](LICENSE).
+Mochi (GLB, FBX, textures and mask) and the six sounds: [CC BY 4.0](LICENSE). Credit: "Mochi by Kelvarion, https://kelvarion.itch.io".
+The recordings inside the sounds are CC0, see [the list](addons/kelvarion_creatures/AUDIO_LICENSES_CC0.md).
+The scripts, the shaders and the demos: MIT, see the second part of [LICENSE](LICENSE).
 
 ## The other seven
 
 Mochi comes from a pack of eight creatures built the same way: a fox, a frog, a bee, a mouse, an axolotl, a tortoise and
-a dinosaur, with GLB, FBX and masks. It costs $4.99: <https://kelvarion.itch.io/low-poly-creatures-fbx-glb>
+a dinosaur, with 48 clips, 36 sounds and this demo for all of them. It costs $4.99: <https://kelvarion.itch.io/low-poly-creatures-fbx-glb>
