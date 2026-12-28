@@ -3,6 +3,11 @@
 One rigged and textured bunny with six clips, four sounds of its own, and an enemy script that ties them together: a hitbox
 that is on only while the strike can land, health, a hit flash, sparks and a puff at the end.
 
+![Mochi, the free bunny: its idle, move and happy clips](docs/mochi.gif)
+
+If this saved you an hour, a quick star rating or 1-line comment on our itch.io page helps a tiny indie studio show up in search.
+[Rate or comment on itch.io](https://kelvarion.itch.io/low-poly-creatures-fbx-glb)
+
 ![Mochi claps both ears on a second Mochi](docs/enemy.png)
 
 - 4,488 triangles, 24 bones, one mesh, one 1024 texture set inside the GLB. An FBX with its textures lies beside it
