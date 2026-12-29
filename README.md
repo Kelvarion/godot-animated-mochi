@@ -5,6 +5,8 @@ that is on only while the strike can land, health, a hit flash, sparks and a puf
 
 ![Mochi, the free bunny: its idle, move and happy clips](docs/mochi.gif)
 
+**Try it in your browser:** [turn Mochi, play the attack, hit and death clips and pick a coat](https://kelvarionworks.com/assets/creatures-preview/?utm_source=github).
+
 If this saved you an hour, a quick star rating or 1-line comment on our itch.io page helps a tiny indie studio show up in search.
 [Rate or comment on itch.io](https://kelvarion.itch.io/low-poly-creatures-fbx-glb)
 
@@ -62,4 +64,4 @@ The scripts, the shaders and the demos: MIT, see the second part of [LICENSE](LI
 ## The other seven
 
 Mochi comes from a pack of eight creatures built the same way: a fox, a frog, a bee, a mouse, an axolotl, a tortoise and
-a dinosaur, with 48 clips, 36 sounds and this demo for all of them. It costs $4.99: <https://kelvarion.itch.io/low-poly-creatures-fbx-glb>
+a dinosaur, with 48 clips, 36 sounds and this demo for all of them. The pack and its current price: <https://kelvarion.itch.io/low-poly-creatures-fbx-glb>
